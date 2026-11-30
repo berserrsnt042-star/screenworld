@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCREENWORLD — Донат-магазин</title>
+<style>
+:root{--o:#f49f1c;--o2:#f7b944;--dk:#2b2f38;--bg:#f5f7fa;--tx:#1c2130;--mu:#8b93a5;--rd:#ef4444;--gr:#22c55e;--bd:#e7eaf0;--sh:0 8px 24px rgba(30,40,70,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:90px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+button{font-family:inherit;cursor:pointer;border:none}
+header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hb{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.hex{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--o),#e2811c);color:#fff;display:flex;align-items:center;justify-content:center}
+.on{text-align:center;font-size:14px;color:var(--mu)}
+.on .n{font-weight:800;color:var(--tx);margin-left:6px}
+.bar{height:4px;background:#eee;border-radius:4px;width:120px;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--o);border-radius:4px}
+.bg1{width:46px;height:46px;border-radius:50%;background:var(--o);color:#fff;font-size:20px}
+#menu{display:none;background:#fff;border-top:1px solid var(--bd);padding:8px 16px}
+#menu.open{display:block}
+#menu a{display:block;padding:12px;border-radius:12px;text-decoration:none;color:var(--tx);font-weight:600}
+.banner{margin:18px 0;border-radius:26px;color:#fff;box-shadow:0 10px 30px rgba(244,159,28,.3);overflow:hidden}
+.sl{display:none;padding:34px 24px;min-height:270px;position:relative;background:linear-gradient(135deg,#f6a51f,#f0861a)}
+.sl.act{display:block;animation:fd .5s}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.sl h2{font-size:clamp(24px,5vw,36px)}
+.sl p{max-width:520px;margin-top:8px}
+.sl .a{position:absolute;right:24px;bottom:10px;font-size:100px;animation:fl 3.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.dots{position:absolute;bottom:14px;left:24px;display:flex;gap:8px}
+.dots span{width:26px;height:6px;background:rgba(255,255,255,.45);border-radius:6px;cursor:pointer}
+.dots span.on{background:#fff;width:34px}
+.play{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.ip{flex:1;min-width:250px;background:var(--dk);color:#fff;border-radius:22px;padding:14px 20px;cursor:pointer}
+.ip small{opacity:.7;display:block}
+.ip b{font-size:17px}
+.how{background:var(--o);color:#fff;border-radius:22px;padding:14px 30px;font-weight:700}
+.st{font-size:clamp(20px,4vw,26px);font-weight:900;margin:30px 0 14px}
+.ci{position:relative;margin-bottom:12px}
+.ci input{width:100%;padding:16px 18px 16px 58px;border:0;border-radius:30px;background:#eceff4;font-size:18px;font-weight:700;outline:none}
+.ci .c{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--o),#e2811c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.note{color:var(--mu);font-size:14px;margin-bottom:12px}
+.q{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.q button{padding:10px 20px;border-radius:14px;background:#eceff4;font-weight:700}
+.cv{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cv .b{flex:1;min-width:140px;background:#eef3fb;border-radius:18px;padding:14px;text-align:center;font-weight:800;font-size:20px}
+.cv .b small{display:block;color:var(--mu);font-size:13px}
+.bb{width:100%;padding:18px;background:var(--o);color:#fff;border-radius:18px;font-size:18px;font-weight:800}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tb{padding:10px 18px;border-radius:16px;background:#fff;border:2px solid var(--bd);font-weight:700}
+.tb.on{background:#f3e8fd;border-color:#d9b8f5;color:#7c3aed}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.pc{background:#fff;border-radius:24px;padding:14px;box-shadow:var(--sh)}
+.ab{border-radius:18px;height:150px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;margin-bottom:10px;overflow:hidden}
+.ab img{position:absolute;bottom:0;height:88%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.bdg{position:absolute;top:10px;left:10px;z-index:2;padding:5px 12px;border-radius:12px;color:#fff;font-weight:800;font-size:13px}
+.r{background:var(--rd)}.g{background:var(--gr)}.b{background:#3b82f6}
+.pn{font-weight:900;font-size:18px}
+.pp{color:var(--mu);margin:4px 0}
+.pp b{font-size:21px;color:var(--tx)}
+.pd{font-size:13px;color:var(--mu);margin-bottom:10px;min-height:36px}
+.buy{width:100%;padding:13px;background:var(--o);color:#fff;border-radius:14px;font-weight:800}
+.pn2{background:#fff;border-radius:22px;padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.big{font-size:30px;font-weight:900;color:var(--gr)}
+.rw{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rw input{flex:1;min-width:140px;padding:12px 16px;border:2px solid var(--bd);border-radius:14px;outline:none}
+.mb{padding:12px 20px;border-radius:14px;background:var(--o);color:#fff;font-weight:700}
+.gy{background:#eceff4;color:var(--tx)}
+#ap{border:2px solid var(--o)}
+.fab{position:fixed;right:18px;bottom:18px;width:62px;height:62px;border-radius:50%;background:var(--o);color:#fff;font-size:26px;box-shadow:0 10px 26px rgba(244,159,28,.5);z-index:90}
+.cnt{position:absolute;top:-4px;right:-4px;background:var(--rd);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:12px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.md.open{display:flex}
+.mw{background:#fff;border-radius:24px;max-width:440px;width:100%;max-height:80vh;overflow:auto;padding:22px}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);gap:8px}
+.x{color:var(--rd);background:none;font-size:20px;font-weight:900}
+.tt{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin:12px 0}
+.mc{width:100%;padding:13px;border-radius:14px;background:#eceff4;font-weight:700;margin-top:8px}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dk);color:#fff;padding:12px 22px;border-radius:40px;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.cf{position:fixed;top:-20px;font-size:20px;z-index:130;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+footer{margin-top:36px;padding:24px;background:#fff;border-top:1px solid var(--bd);color:var(--mu);font-size:13px;text-align:center}
+@media(max-width:600px){.gr{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.ab{height:120px;font-size:46px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hb">
+    <div class="logo"><div class="hex">SW</div>SCREENWORLD</div>
+    <div class="on">Онлайн<span class="n" id="onN">14692</span><div class="bar"><i id="onB" style="width:73%"></i></div></div>
+    <button class="bg1" onclick="toggleMenu()">☰</button>
+  </div>
+  <nav id="menu">
+    <a href="#curr">🪙  Покупка риликов</a>
+    <a href="#shop">🛒  Магазин доната</a>
+    <a href="#bal">💰  Баланс</a>
+    <a href="#admin">🔐  Админ-панель</a>
+  </nav>
+</header>
+
+<div class="w">
+
+  <div class="banner">
+    <div class="sl act">
+      <h2>SCREENWORLD — Начало новой эры</h2>
+      <p>Открой для себя огромные миры, полные веселья и миллионов друзей!</p>
+      <span class="a">🌍 </span>
+<div class="dots"><span class="on" onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span><span onclick="goSlide(2)"></span></div>
+    </div>
+    <div class="sl">
+      <h2>Сезон «Небесные острова»</h2>
+      <p>Новые кейсы, боссы и ежедневные награды. Успей занять топ!</p>
+      <span class="a">🏝️ </span>
+      <div class="dots"><span onclick="goSlide(0)"></span><span class="on" onclick="goSlide(1)"></span><span onclick="goSlide(2)"></span></div>
+    </div>
+    <div class="sl">
+      <h2>Скидки до 50% на привилегии</h2>
+      <p>ADMIN за 200 ₽, MODERATOR за 100 ₽ и куча бонусов!</p>
+      <span class="a">👑 </span>
+      <div class="dots"><span onclick="goSlide(0)"></span><span onclick="goSlide(1)"></span><span class="on" onclick="goSlide(2)"></span></div>
+    </div>
+  </div>
+
+  <div class="play">
+    <div class="ip" onclick="copyIP()"><div><small>Играть сейчас</small><b>mc.screenworld.fun</b></div></div>
+    <button class="how" onclick="toast('Minecraft → Сетевая игра → Добавить сервер → Ввести IP ✅ ')">Как зайти?</button>
+  </div>
+
+  <section id="curr">
+    <div class="st">🪙  Покупка игровой валюты</div>
+    <div class="ci"><div class="c">R</div><input type="number" id="coinAmt" value="500" min="1"></div>
+    <div class="note">Бонус +10% к риликам — от 1501 ₽</div>
+    <div class="q" id="quick"></div>
+    <div class="cv">
+      <div class="b"><span id="rubVal">500</span><small>₽</small></div>
+      <div>⇄</div>
+      <div class="b"><span id="coinVal">500</span><small>Риликов</small></div>
+    </div>
+    <button class="bb" onclick="buyCoins()">Приобрести Рилики 🛒 </button>
+  </section>
+
+  <section id="shop">
+    <div class="st" style="text-align:center">🛍️  Магазин доната</div>
+    <div class="tabs">
+      <button class="tb on" onclick="setTab('priv',this)">👑  Привилегии</button>
+      <button class="tb" onclick="setTab('chest',this)">🎁  Сундуки</button>
+      <button class="tb" onclick="setTab('serv',this)">✨  Услуги</button>
+    </div>
+    <div class="gr" id="grid"></div>
+  </section>
+
+  <section id="bal">
+    <div class="pn2">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><div style="font-size:12px;color:var(--mu)">Твой баланс</div><div class="big" id="balShow">0 ₽</div><div style="font-size:12px;color:var(--mu)" id="who">Войди через ник</div></div>
+        <div class="rw" style="margin:0"><input id="nickIn" placeholder="Ник в игре"><button class="mb" onclick="login()">Войти</button></div>
+      </div>
+      <div class="rw">
+        <input type="number" id="topAmt" placeholder="Пополнение, ₽">
+        <button class="mb" onclick="topUp()">Пополнить</button>
+        <input id="promoIn" placeholder="Промокод" style="flex:0 1 170px">
+        <button class="mb gy" onclick="promo()">Активировать</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin">
+    <div class="pn2" id="ap">
+      <div style="font-weight:900;margin-bottom:10px">🔐  Админ-панель (код 200)</div>
+      <div class="rw" id="arow" style="margin:0"><input type="password" id="apass" placeholder="Код доступа"><button class="mb" onclick="checkAdmin()">Войти</button></div>
+      <div id="abody" style="display:none">
+        <div class="rw">
+          <input id="an" placeholder="Ник игрока">
+          <input type="number" id="aa" placeholder="Сумма ₽">
+          <button class="mb" onclick="aGive()">Выдать</button>
+          <button class="mb gy" onclick="aPeek()">Кошелёк игрока</button>
+          <button class="mb" style="background:var(--rd)" onclick="aReset()">Сброс</button>
+        </div>
+        <div id="aout" style="margin-top:10px;font-size:14px"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <b>© SCREENWORLD, 2026. Все права защищены.</b><br>
+  SCREENWORLD не связан с Mojang AB.
+</footer>
+
+<button class="fab" onclick="openCart()">🛒 <span class="cnt" id="cnt">0</span></button>
+
+<div class="md" id="md">
+  <div class="mw">
+<div style="font-weight:900;margin-bottom:10px">🛒  Корзина</div>
+    <div id="clist"></div>
+    <div class="tt"><span>Итого:</span><span id="ctotal">0 ₽</span></div>
+    <button class="bb" onclick="checkout()">Оплатить с баланса 💳 </button>
+    <button class="mc" onclick="closeCart()">Закрыть</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+var IP='mc.screenworld.fun';
+var PRIVS=[
+ {n:'ADMIN',e:'👑 ',skin:'Notch',g:'linear-gradient(135deg,#f6a51f,#e2621c)',b:'СКИДКА',bc:'r',m:200,f:700,d:'Полный доступ к командам, титул, приоритет в тикетах.'},
+ {n:'MODERATOR',e:'🔨 ',skin:'jeb_',g:'linear-gradient(135deg,#8b5cf6,#5b21b6)',b:'ХИТ!',bc:'g',m:100,f:350,d:'Модерация чата, мут/кик, доступ к логам.'},
+ {n:'GOD',e:'⚡ ',skin:'Dinnerbone',g:'linear-gradient(135deg,#38bdf8,#1d4ed8)',b:'',bc:'',m:150,f:500,d:'Бессмертие после смерти, двойной опыт, ауры.'},
+ {n:'DRAGON',e:'🐉 ',skin:'MHF_Blaze',g:'linear-gradient(135deg,#a855f7,#312e81)',b:'',bc:'',m:120,f:420,d:'Полёт на драконе, +50% дропа, огненный след.'},
+ {n:'LEGEND',e:'💎 ',skin:'MHF_Enderman',g:'linear-gradient(135deg,#22d3ee,#0e7490)',b:'',bc:'',m:90,f:310,d:'Редкий титул, уникальные кейсы, свечение ника.'},
+ {n:'MVP',e:'⭐ ',skin:'MHF_Spider',g:'linear-gradient(135deg,#f43f5e,#9f1239)',b:'ХИТ!',bc:'g',m:70,f:240,d:'Еженедельный бонус, приоритетный вход.'},
+ {n:'PREMIUM',e:'🎯 ',skin:'MHF_Creeper',g:'linear-gradient(135deg,#84cc16,#3f6212)',b:'',bc:'',m:55,f:190,d:'Ускоренный фарм, скидки 10% в магазине.'},
+ {n:'VIP+',e:'✨ ',skin:'MHF_Golem',g:'linear-gradient(135deg,#14b8a6,#115e59)',b:'',bc:'',m:40,f:140,d:'Расширенный инвентарь, авто-продажа ресурсов.'},
+ {n:'VIP',e:'🌟 ',skin:'MHF_Sheep',g:'linear-gradient(135deg,#f59e0b,#92400e)',b:'',bc:'',m:25,f:90,d:'Двойные рилики, цветной ник в чате.'},
+ {n:'HERO',e:'🛡️ ',skin:'MHF_Steve',g:'linear-gradient(135deg,#3b82f6,#1e3a8a)',b:'НОВИНКА',bc:'b',m:9,f:39,d:'Меч героя и набор стартовых предметов.'}
+];
+var CHESTS=[
+ {n:'Магический кейс',e:'🎁 ',skin:'MHF_Golem',g:'linear-gradient(135deg,#8b5cf6,#ec4899)',b:'',bc:'',m:15,f:50,d:'Шанс на редкие предметы и рилики.'},
+ {n:'Драконий кейс',e:'🥚 ',skin:'MHF_Blaze',g:'linear-gradient(135deg,#ef4444,#7f1d1d)',b:'ХИТ!',bc:'g',m:25,f:80,d:'Драконьи доспехи и оружие.'},
+ {n:'Зимний кейс',e:'❄️ ',skin:'MHF_SnowGolem',g:'linear-gradient(135deg,#67e8f9,#0369a1)',b:'СКИДКА',bc:'r',m:10,f:35,d:'Ледяные эффекты и питомцы.'}
+];
+var SERVS=[
+ {n:'Смена ника',e:'📛 ',skin:'Grumm',g:'linear-gradient(135deg,#64748b,#1e293b)',b:'',bc:'',m:20,f:60,d:'Любой свободный ник одним кликом.'},
+ {n:'Разбан',e:'🔓 ',skin:'MHF_Villager',g:'linear-gradient(135deg,#f59e0b,#78350f)',b:'',bc:'',m:30,f:100,d:'Снимает бан с аккаунта.'},
+ {n:'XP-бустер ×2',e:'⏫ ',skin:'MHF_Slime',g:'linear-gradient(135deg,#10b981,#065f46)',b:'СКИДКА',bc:'r',m:12,f:40,d:'Двойной опыт на 7 дней.'}
+];
+var PROMOS={SCREEN10:10,WORLD2026:30,FREEBIE:50};
+var nick='',bal=0,cart=[],tab='priv';
+function L(k){return localStorage.getItem(k)}
+function save(){if(!nick)return;localStorage.setItem('sw_bal_'+nick,bal);localStorage.setItem('sw_cart_'+nick,JSON.stringify(cart))}
+function login(){var v=document.getElementById('nickIn').value.trim();if(!v){toast('Введи ник 🙂 ');return}nick=v;bal=+(L('sw_bal_'+nick)||0);cart=JSON.parse(L('sw_cart_'+nick)||'[]');renderAll();toast('Привет, '+nick+'! ✅ ')}
+function topUp(){if(!nick){toast('Сначала войди через ник');return}var a=Math.floor(+document.getElementById('topAmt').value||0);if(a<=0){toast('Введи сумму');return}bal+=a;save();renderAll();confetti();toast('Пополнено на '+a+' ₽ 🎉 ')}
+function recalc(){var rub=Math.max(0,Math.floor(+document.getElementById('coinAmt').value||0));var coins=rub>=1501?Math.floor(rub*1.1):rub;document.getElementById('rubVal').textContent=rub;document.getElementById('coinVal').textContent=coins}
+function buyCoins(){if(!nick){toast('Сначала войди через ник');return}var rub=+document.getElementById('rubVal').textContent||0;if(rub<=0){toast('Введи количество');return}if(bal<rub){toast('Не хватает '+(rub-bal)+' ₽ — пополни баланс 💰 ');return}bal-=rub;save();renderAll();confetti();toast('Куплено '+document.getElementById('coinVal').textContent+' риликов 🪙 ')}
+function setTab(t,btn){tab=t;var b=document.querySelectorAll('.tb');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i]===btn);renderShop()}
+function renderShop(){var g=document.getElementById('grid');var items=tab==='priv'?PRIVS:tab==='chest'?CHESTS:SERVS;g.innerHTML='';items.forEach(function(it){var d=document.createElement('div');d.className='pc';d.innerHTML='<div class="ab" style="background:'+it.g+'">'+(it.b?'<span class="bdg '+it.bc+'">'+it.b+'</span>':'')+'<span>'+it.e+'</span><img src="https://mc-heads.net/body/'+it.skin+'/220" alt="" onerror="this.remove()"></div><div class="pn">'+it.n+'</div><div class="pp">ОТ <b>'+it.m+' ₽</b> / мес</div><div class="pd">навсегда '+it.f+' ₽ · '+it.d+'</div><button class="buy">Купить</button>';d.querySelector('.buy').onclick=function(){addCart(it)};g.appendChild(d)})}
+function addCart(it){if(!nick){toast('Сначала войди через ник');return}cart.push({n:it.n,p:it.f,e:it.e});save();renderAll();toast('«'+it.n+'» в корзине 🛒 ')}
+function delCart(i){cart.splice(i,1);save();renderCart()}
+function openCart(){document.getElementById('md').classList.add('open');renderCart()}
+function closeCart(){document.getElementById('md').classList.remove('open')}
+function renderCart(){var l=document.getElementById('clist'),t=0;l.innerHTML=cart.length?'':'<div style="color:var(--mu)">Корзина пуста</div>';cart.forEach(function(c,i){t+=c.p;l.innerHTML+='<div class="cr"><span>'+c.e+' '+c.n+'</span><span><b>'+c.p+' ₽</b> <button class="x" onclick="delCart('+i+')">×</button></span></div>'});document.getElementById('ctotal').textContent=t+' ₽';var c=document.getElementById('cnt');c.style.display=cart.length?'flex':'none';c.textContent=cart.length}
+function checkout(){if(!cart.length){toast('Корзина пуста');return}var t=cart.reduce(function(s,c){return s+c.p},0);if(bal<t){toast('Не хватает '+(t-bal)+' ₽ 💰 ');return}bal-=t;var num='SW-'+Math.floor(1000+Math.random()*9000);cart=[];save();renderAll();closeCart();confetti();toast('Заказ '+num+' оплачен! 🎉 ')}
+function promo(){if(!nick){toast('Сначала войди через ник');return}var c=document.getElementById('promoIn').value.trim().toUpperCase();if(PROMOS[c]){bal+=PROMOS[c];save();renderAll();confetti();toast(c+': +'+PROMOS[c]+' ₽ 🎉 ')}else toast('Такого промокода нет 🤷 ')}
+function checkAdmin(){if(document.getElementById('apass').value.trim()==='200'){document.getElementById('arow').style.display='none';document.getElementById('abody').style.display='block';toast('Админ-режим 🔐 ')}else toast('Неверный код ❌ ')}
+function aGive(){var n=document.getElementById('an').value.trim(),a=Math.floor(+document.getElementById('aa').value||0);if(!n||!a){toast('Заполни ник и сумму');return}var cur=Math.max(0,(+(L('sw_bal_'+n)||0))+a);localStorage.setItem('sw_bal_'+n,cur);if(n===nick){bal=cur;renderAll()}document.getElementById('aout').textContent='Игроку '+n+': '+(a>0?'+':'')+a+' ₽ (стало '+cur+' ₽)'}
+function aPeek(){var n=document.getElementById('an').value.trim();if(n)document.getElementById('aout').textContent='Игрок '+n+': баланс '+(L('sw_bal_'+n)||0)+' ₽'}
+function aReset(){Object.keys(localStorage).filter(function(k){return k.indexOf('sw_')===0}).forEach(function(k){localStorage.removeItem(k)});nick='';bal=0;cart=[];renderAll();document.getElementById('aout').textContent='Сброшено 🧹 '}
+function renderAll(){document.getElementById('balShow').textContent=bal+' ₽';document.getElementById('who').textContent=nick?('Игрок: '+nick):'Войди через ник';renderCart()}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2600)}
+function confetti(){var s=['🎉 ','✨ ','🪙 ','💜 ','⭐ '];for(var i=0;i<16;i++){var x=document.createElement('span');x.className='cf';x.textContent=s[i%5];x.style.left=Math.random()*100+'vw';x.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(x);(function(y){setTimeout(function(){y.remove()},2800)})(x)}}
+function copyIP(){if(navigator.clipboard)navigator.clipboard.writeText(IP);toast('IP скопирован 📋 ')}
+function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
+var sl=0;
+function goSlide(i){sl=i;var s=document.querySelectorAll('.sl'),d=document.querySelectorAll('.dots span');for(var j=0;j<s.length;j++)s[j].classList.toggle('act',j===i);for(var k=0;k<d.length;k++)d[k].classList.toggle('on',k===i)}
+setInterval(function(){goSlide((sl+1)%3)},5000);
+var onN=14692;
+setInterval(function(){onN+=Math.floor(Math.random()*30-10);document.getElementById('onN').textContent=onN;document.getElementById('onB').style.width=Math.min(100,onN/200)+'%'},2000);
+(function(){var q=document.getElementById('quick');[100,500,1000,2000,5000].forEach(function(v){var b=document.createElement('button');b.textContent=v+' ₽';b.onclick=function(){document.getElementById('coinAmt').value=v;recalc()};q.appendChild(b)})})();
+document.getElementById('coinAmt').addEventListener('input',recalc);
+var ml=document.querySelectorAll('#menu a');for(var mi=0;mi<ml.length;mi++){ml[mi].onclick=function(){document.getElementById('menu').classList.remove('open')}}
+renderShop();recalc();renderAll();
+</script>
+</body>
+</html>
